@@ -1,0 +1,180 @@
+
+.entry-content, .block-editor-block-list__layout {
+    h1 {
+        @apply text-2xl;
+    }
+
+    h2 {
+        @apply text-xl;
+    }
+
+    h3 {
+        @apply text-lg;
+    }
+
+    p, ul, ol {
+        a {
+            @apply text-blue-500 underline;
+
+            &:hover {
+                @apply no-underline;
+            }
+        }
+
+        @apply mb-8;
+    }
+
+    ul:not(.block-editor-block-variation-picker__variations) {
+        li {
+            @apply list-disc list-inside;
+        }
+    }
+
+    ol {
+        li {
+            @apply list-decimal list-inside;
+        }
+    }
+}
+
+
+.the_content {
+    h1 {
+        @apply text-2xl lg:text-[40px] lg:leading-[48px] uppercase  font-bold;
+    }
+    h2 {
+        @apply text-4xl font-bold uppercase leading-10 mb-4;
+    }
+    p > a {
+        @apply font-bold underline;
+    }
+    .wp-block-image {
+        @apply mb-0;
+    }
+    p {
+        @apply text-sm md:text-base;
+    }
+}
+:where(.wp-block-columns.is-layout-flex) {
+    @apply gap-0 lg:gap-[50px] m-0;
+    margin:0;
+}
+
+.admin-bar.logged-in .header {
+    
+    &:not(.scrolled) {
+        margin-top:46px;
+    }
+}
+
+.contact-form {
+    input[type=text], input[type=email], input[type=date], input[type=confirm_email], select {
+        @apply h-[54px] w-full placeholder:text-black p-4 bg-neutral-500 bg-opacity-10 rounded !outline-none border-none mb-[20px];
+    }
+    textarea {
+        @apply w-full placeholder:text-black px-4 py-4 bg-neutral-500 bg-opacity-10 rounded h-32 !outline-none border-none;
+    }
+    input[type=submit] {
+        @apply h-11 mt-[16px] px-5 py-3.5 bg-black rounded border border-black flex-col justify-center items-center gap-2.5 inline-flex text-xs font-bold uppercase tracking-wider w-full text-white hover:shadow-lg cursor-pointer;
+    }
+    .wpcf7-form label {
+        @apply mb-[20px] block;
+    }
+    .wpcf7-not-valid-tip {
+        @apply text-sm mt-2;
+    }
+}
+
+.image-full img {
+    @apply w-full;
+}
+
+
+
+/* .bwg-container {
+    @apply relative max-w-full grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    grid-template-rows: minmax(100px, auto) !important;
+    grid-auto-flow: dense !important;
+    grid-gap: 30px;
+    .bwg-item {
+        @apply !max-w-none !w-full h-full;
+        place-items: center;
+        &:nth-child(3) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+    
+    }
+    .bwg-a {
+        display: block;
+        @apply w-full h-full;
+    }
+} */
+
+[data-current-url="/photography/a/"] {
+    .bwg_thumbnail.bwg_container {
+        margin-left:-15px;
+        margin-right:-15px;
+    }
+}
+[data-current-url="/photography/weddings/"], [data-current-url="/photography/family/"], [data-current-url="/photography/engagement/"] {
+    .bwg-container{
+        display: grid;
+        grid-gap: 30px;
+        width:100% !important;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-auto-flow: dense;
+        .bwg-a {
+            display: block;
+            @apply w-full h-full;
+            >div {
+                @apply w-full h-full;
+            }
+        }
+        .bwg-item {
+            @apply !w-full !max-w-none rounded-[20px] overflow-hidden;
+            @media (min-width:576px){
+                &.image-wide {
+                    grid-column: span 2;
+                    grid-row: span 2;
+                }
+                &.image-tall {
+                    grid-row: span 2;
+                }
+                .bwg-item1 {
+                    @apply h-full;
+                }
+            }
+        }
+    }
+}
+
+[data-current-url="/photography/weddings/"], [data-current-url="/photography/family/"], [data-current-url="/photography/engagement/"] {
+    .bwg-container > div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+@media (min-width:1280px) {
+    html {
+        zoom: 0.8;
+    }
+}
+
+.bwg_image_wrap, .spider_popup_wrap {
+    @apply !w-full !h-full;
+}
+.bwg_image_container, .bwg_filmstrip_container{
+    @apply !w-full;
+}
+.bwg_filmstrip {
+    @apply mx-auto right-0;
+}
